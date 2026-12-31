@@ -27,9 +27,9 @@ StatsTideは、グラフや統計データを起点に会話が生まれる場�
 - **要約と提案**：ルームの投稿をAIが定期的に要約し、次の投稿のヒントも示します。途中から参加しても、話の流れをつかめます。
 - **バブルマップ**：ルームの話題を、盛り上がりに応じた大きさの泡で表します。何が話されているかをひと目で見渡せます。
 
-<img src="readme-images/ai-insights.ja.png" alt="AIが作成したバブルマップ。中央の話題のまわりに、関連する話題が泡で並んでいる" width="560">
-
 <img src="readme-images/ai-summary.ja.png" alt="AIが作成した要約。概要、盛り上がっている話題、次の投稿の提案が並んでいる" width="384">
+
+<img src="readme-images/ai-insights.ja.png" alt="AIが作成したバブルマップ。中央の話題のまわりに、関連する話題が泡で並んでいる" width="560">
 
 ### リクエスト
 
@@ -42,26 +42,26 @@ StatsTideは、グラフや統計データを起点に会話が生まれる場�
 ```mermaid
 flowchart LR
     User["利用者の<br/>ブラウザ"]
-    Web["Webアプリ<br>Next.js / Static Web Apps"]
-    API["API<br>Azure Functions"]
-    Job["AI要約の<br/>定期処理<br>Azure Functions"]
-    DB[("データベース<br>Cosmos DB")]
     Blob[("画像<br>Blob Storage")]
-    AI["Azure OpenAI"]
-    Entra["Microsoft Entra ID"]
+    API["API<br>Azure Functions"]
     Monitor["Application Insights"]
+    DB[("データベース<br>Cosmos DB")]
+    Job["AI要約の<br/>定期処理<br>Azure Functions"]
+    AI["Azure OpenAI"]
+    Web["Webアプリ<br>Next.js / Static Web Apps"]
+    Entra["Microsoft Entra ID"]
 
-    User -->|画面| Web
-    User -->|閲覧・投稿| API
     User -->|画像の送信| Blob
-    Web -->|管理者の操作| API
-    Web -.->|管理者の認証| Entra
-    API --> DB
+    User -->|閲覧・投稿| API
+    User -->|画面| Web
     API --> Blob
-    Job --> DB
-    Job --> AI
+    API --> DB
     API -.-> Monitor
     Job -.-> Monitor
+    Job --> DB
+    Job --> AI
+    Web -->|管理者の操作| API
+    Web -.->|管理者の認証| Entra
 ```
 
 - 画面、API、AIの定期処理を分け、それぞれ独立してデプロイできるようにしています。

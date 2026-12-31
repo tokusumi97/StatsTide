@@ -27,9 +27,9 @@ Users can post text and chart images in topic-based rooms and reply in threads. 
 - **Summaries and suggestions**: AI regularly summarizes the posts in each room and suggests what to post next, so newcomers can catch up on the conversation.
 - **Bubble map**: Topics in a room appear as bubbles sized by how active they are, giving a quick view of what people are discussing.
 
-<img src="readme-images/ai-insights.en.png" alt="AI-generated bubble map with related topics arranged around a central theme" width="560">
-
 <img src="readme-images/ai-summary.en.png" alt="AI-generated summary with an overview, highlights, and suggestions for the next post" width="384">
+
+<img src="readme-images/ai-insights.en.png" alt="AI-generated bubble map with related topics arranged around a central theme" width="560">
 
 ### Requests
 
@@ -42,26 +42,26 @@ Users can anonymously request new rooms or features and report problems. Publish
 ```mermaid
 flowchart LR
     User["User's browser"]
-    Web["Web app<br>Next.js / Static Web Apps"]
-    API["API<br>Azure Functions"]
-    Job["Scheduled AI job<br>Azure Functions"]
-    DB[("Database<br>Cosmos DB")]
     Blob[("Images<br>Blob Storage")]
-    AI["Azure OpenAI"]
-    Entra["Microsoft Entra ID"]
+    API["API<br>Azure Functions"]
     Monitor["Application Insights"]
+    DB[("Database<br>Cosmos DB")]
+    Job["Scheduled AI job<br>Azure Functions"]
+    AI["Azure OpenAI"]
+    Web["Web app<br>Next.js / Static Web Apps"]
+    Entra["Microsoft Entra ID"]
 
-    User -->|Pages| Web
-    User -->|Read and post| API
     User -->|Upload images| Blob
-    Web -->|Admin operations| API
-    Web -.->|Admin sign-in| Entra
-    API --> DB
+    User -->|Read and post| API
+    User -->|Pages| Web
     API --> Blob
-    Job --> DB
-    Job --> AI
+    API --> DB
     API -.-> Monitor
     Job -.-> Monitor
+    Job --> DB
+    Job --> AI
+    Web -->|Admin operations| API
+    Web -.->|Admin sign-in| Entra
 ```
 
 - The web app, API, and scheduled AI job are separate, so each can be deployed independently.
