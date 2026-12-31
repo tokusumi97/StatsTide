@@ -4,7 +4,7 @@
 
 グラフや統計データを見せ合い、匿名で気軽に語り合えるチャットサービスです。
 
-**https://app.statstide.com**（登録不要・日本語／英語対応）
+**[https://app.statstide.com](https://app.statstide.com)**（登録不要・日本語／英語対応）
 
 <img src="readme-images/home.ja.png" alt="StatsTideのホーム画面。ルームのグラフと投稿、AIによる要約が並んでいる" width="560">
 
@@ -41,10 +41,10 @@ StatsTideは、グラフや統計データを起点に会話が生まれる場�
 
 ```mermaid
 flowchart LR
-    User["利用者のブラウザ"]
+    User["利用者の<br/>ブラウザ"]
     Web["Webアプリ<br>Next.js / Static Web Apps"]
     API["API<br>Azure Functions"]
-    Job["AI要約の定期処理<br>Azure Functions"]
+    Job["AI要約の<br/>定期処理<br>Azure Functions"]
     DB[("データベース<br>Cosmos DB")]
     Blob[("画像<br>Blob Storage")]
     AI["Azure OpenAI"]

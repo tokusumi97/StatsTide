@@ -4,7 +4,7 @@
 
 A chat service for sharing charts and statistics and talking about them anonymously.
 
-**https://app.statstide.com** (no sign-up, available in English and Japanese)
+**[https://app.statstide.com](https://app.statstide.com)** (no sign-up, available in English and Japanese)
 
 <img src="readme-images/home.en.png" alt="StatsTide home screen showing a room's chart, posts, and an AI-generated summary" width="560">
 
